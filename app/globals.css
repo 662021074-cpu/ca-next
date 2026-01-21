@@ -1,0 +1,247 @@
+/* app/globals.css */
+/* 🤎 Dark Brown Centered + Soft Cloud Theme */
+
+/* =========================
+   THEME VARIABLES
+========================= */
+:root {
+  --bg: #2b1b17;        /* dark cocoa */
+  --panel: #3a2622cc;  /* glass dark brown */
+  --text: #f5e9e2;     /* cream */
+  --muted: #cbb5aa;    /* soft beige */
+  --primary: #b08968;  /* coffee */
+  --ring: rgba(176, 137, 104, 0.45);
+  --radius: 18px;
+}
+
+/* =========================
+   RESET + CENTER BASE
+========================= */
+* {
+  box-sizing: border-box;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  min-height: 100vh;
+
+  /* ☁️ Dark warm cloudy sky */
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08) 0%, transparent 60%),
+    radial-gradient(circle at 70% 30%, rgba(255,255,255,0.06) 0%, transparent 55%),
+    radial-gradient(circle at 40% 60%, rgba(255,255,255,0.05) 0%, transparent 50%),
+    linear-gradient(
+      to bottom,
+      #1f1411 0%,
+      var(--bg) 60%,
+      #3a2622 100%
+    );
+
+  background-attachment: fixed;
+  color: var(--text);
+
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Noto Sans Thai, "Helvetica Neue", Arial;
+
+  line-height: 1.7;
+
+  /* ⭐ CENTER EVERYTHING */
+  text-align: center;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  backdrop-filter: blur(14px);
+  background: rgba(43, 27, 23, 0.8);
+  border-bottom: 1px solid rgba(245, 233, 226, 0.08);
+}
+
+.nav {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center nav */
+  gap: 16px;
+}
+
+.nav .brand {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--text);
+}
+
+.nav a:hover {
+  color: var(--primary);
+}
+
+.nav .spacer {
+  display: none; /* ไม่ต้องดันแล้ว */
+}
+
+.site-content {
+  max-width: 960px;
+  margin: 32px auto 56px;
+  padding: 0 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center content */
+}
+
+.site-footer {
+  border-top: 1px solid rgba(245, 233, 226, 0.08);
+  padding: 28px 16px 40px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.1;
+  margin: 12px 0 16px;
+}
+
+h2 {
+  margin: 24px 0 10px;
+}
+
+p {
+  color: var(--muted);
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =========================
+   UTILITIES
+========================= */
+.container {
+  padding: 16px 0 28px;
+  width: 100%;
+}
+
+code {
+  background: rgba(245, 233, 226, 0.08);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(245, 233, 226, 0.12);
+}
+
+/* =========================
+   CARD (CENTERED)
+========================= */
+.card {
+  background: rgba(58, 38, 34, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 233, 226, 0.08);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin: 18px auto;
+  width: 100%;
+  max-width: 720px;
+
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* =========================
+   GRID / ROW (CENTER)
+========================= */
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  width: 100%;
+  justify-items: center;
+}
+
+/* =========================
+   BUTTONS & LINKS
+========================= */
+button,
+.btn {
+  display: inline-block;
+  background: linear-gradient(180deg, #c19a6b, #8b5e3c);
+  color: #1f1411;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.12s ease, box-shadow 0.25s ease;
+}
+
+button:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+}
+
+button:active,
+.btn:active {
+  transform: translateY(0);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--ring);
+}
+/* =========================
+   NEW BADGE
+========================= */
+.badge-new {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  background: linear-gradient(180deg, #c19a6b, #8b5e3c);
+  color: #1f1411;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  padding: 4px 10px;
+  border-radius: 999px;
+
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
